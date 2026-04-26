@@ -1,0 +1,486 @@
+{% doc %}
+  @prompt
+    Create a modern food e-commerce hero section with a full-width layout. Left side has text content: small heading "Super Delicious", bold large uppercase main heading "ROAST TURKEY" with a yellow brush stroke shape behind it, and a "Order Now" CTA button in light yellow/soft orange. Right side features a large roasted chicken/turkey food image with a soft glow/shadow effect, slightly overlapping the center. Background is a dark gradient (black to brown) with a soft overlay texture. Text is left-aligned. Accent color is yellow brush (#E7C873). Optional small decorative food elements like chili or leaves. Modern food banner style, clean layout, high contrast, minimal but premium look.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-food-hero-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #000000 0%, #3d2817 100%);
+    min-height: 500px;
+  }
+
+  .ai-food-hero-container-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ai-food-hero-content-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .ai-food-hero-small-heading-{{ ai_gen_id }} {
+    color: {{ block.settings.small_heading_color }};
+    font-size: {{ block.settings.small_heading_size }}px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin: 0;
+  }
+
+  .ai-food-hero-main-heading-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ai-food-hero-main-heading-{{ ai_gen_id }} {
+    color: {{ block.settings.main_heading_color }};
+    font-size: {{ block.settings.main_heading_size }}px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+    line-height: 1.1;
+  }
+
+  .ai-food-hero-brush-stroke-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    right: -10px;
+    height: 60%;
+    background-color: {{ block.settings.brush_color }};
+    transform: translateY(-50%) rotate(-1deg);
+    z-index: 1;
+    border-radius: 8px;
+  }
+
+  .ai-food-hero-button-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 40px;
+    background-color: {{ block.settings.button_bg_color }};
+    color: {{ block.settings.button_text_color }};
+    font-size: {{ block.settings.button_font_size }}px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .ai-food-hero-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_bg_color }};
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .ai-food-hero-image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-food-hero-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(231, 200, 115, 0.3));
+    position: relative;
+    z-index: 2;
+  }
+
+  .ai-food-hero-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 1;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .ai-food-hero-empty-state-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .ai-food-hero-image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 400px;
+    max-height: 400px;
+    opacity: 0.1;
+  }
+
+  .ai-food-hero-glow-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(231, 200, 115, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 1;
+  }
+
+  .ai-food-hero-decorative-element-{{ ai_gen_id }} {
+    position: absolute;
+    z-index: 3;
+  }
+
+  .ai-food-hero-decorative-element-{{ ai_gen_id }}.element-1 {
+    top: {{ block.settings.decorative_element_1_y }}%;
+    left: {{ block.settings.decorative_element_1_x }}%;
+    font-size: {{ block.settings.decorative_element_size }}px;
+    opacity: {{ block.settings.decorative_element_opacity }};
+  }
+
+  .ai-food-hero-decorative-element-{{ ai_gen_id }}.element-2 {
+    top: {{ block.settings.decorative_element_2_y }}%;
+    left: {{ block.settings.decorative_element_2_x }}%;
+    font-size: {{ block.settings.decorative_element_size }}px;
+    opacity: {{ block.settings.decorative_element_opacity }};
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-food-hero-container-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      padding: 40px 20px;
+      gap: 30px;
+    }
+
+    .ai-food-hero-main-heading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.main_heading_size }}px * 0.6);
+    }
+
+    .ai-food-hero-small-heading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.small_heading_size }}px * 0.8);
+    }
+
+    .ai-food-hero-image-wrapper-{{ ai_gen_id }} {
+      order: -1;
+    }
+
+    .ai-food-hero-content-{{ ai_gen_id }} {
+      align-items: center;
+      text-align: center;
+    }
+  }
+{% endstyle %}
+
+<food-hero-{{ ai_gen_id }} class="ai-food-hero-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-food-hero-container-{{ ai_gen_id }}">
+    <div class="ai-food-hero-content-{{ ai_gen_id }}">
+      {% if block.settings.small_heading != blank %}
+        <p class="ai-food-hero-small-heading-{{ ai_gen_id }}">{{ block.settings.small_heading }}</p>
+      {% endif %}
+
+      {% if block.settings.main_heading != blank %}
+        <div class="ai-food-hero-main-heading-wrapper-{{ ai_gen_id }}">
+          <div class="ai-food-hero-brush-stroke-{{ ai_gen_id }}"></div>
+          <h1 class="ai-food-hero-main-heading-{{ ai_gen_id }}">{{ block.settings.main_heading }}</h1>
+        </div>
+      {% endif %}
+
+      {% if block.settings.button_text != blank %}
+        <a href="{{ block.settings.button_link }}" class="ai-food-hero-button-{{ ai_gen_id }}">
+          {{ block.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="ai-food-hero-image-wrapper-{{ ai_gen_id }}">
+      <div class="ai-food-hero-glow-{{ ai_gen_id }}"></div>
+      
+      {% if block.settings.hero_image %}
+        <img
+          src="{{ block.settings.hero_image | image_url: width: 1200 }}"
+          alt="{{ block.settings.hero_image.alt | escape }}"
+          loading="lazy"
+          width="{{ block.settings.hero_image.width }}"
+          height="{{ block.settings.hero_image.height }}"
+          class="ai-food-hero-image-{{ ai_gen_id }}"
+        >
+      {% else %}
+        <div class="ai-food-hero-image-placeholder-{{ ai_gen_id }}">
+          {{ 'product-1' | placeholder_svg_tag }}
+          <div class="ai-food-hero-empty-state-{{ ai_gen_id }}">
+            Next, add a hero image
+          </div>
+        </div>
+      {% endif %}
+
+      {% if block.settings.show_decorative_elements %}
+        <div class="ai-food-hero-decorative-element-{{ ai_gen_id }} element-1">
+          {{ block.settings.decorative_element_1 }}
+        </div>
+        <div class="ai-food-hero-decorative-element-{{ ai_gen_id }} element-2">
+          {{ block.settings.decorative_element_2 }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</food-hero-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FoodHero{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.style.display = 'block';
+      }
+    }
+
+    customElements.define('food-hero-{{ ai_gen_id }}', FoodHero{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Food hero banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small heading",
+      "default": "Super Delicious"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main heading",
+      "default": "ROAST TURKEY"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Order Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "header",
+      "content": "Decorative elements"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_decorative_elements",
+      "label": "Show decorative elements",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "decorative_element_1",
+      "label": "Element 1 (emoji or text)",
+      "default": "🌶️"
+    },
+    {
+      "type": "range",
+      "id": "decorative_element_1_x",
+      "label": "Element 1 horizontal position",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "decorative_element_1_y",
+      "label": "Element 1 vertical position",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 20
+    },
+    {
+      "type": "text",
+      "id": "decorative_element_2",
+      "label": "Element 2 (emoji or text)",
+      "default": "🍃"
+    },
+    {
+      "type": "range",
+      "id": "decorative_element_2_x",
+      "label": "Element 2 horizontal position",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "decorative_element_2_y",
+      "label": "Element 2 vertical position",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "decorative_element_size",
+      "label": "Decorative element size",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "decorative_element_opacity",
+      "label": "Decorative element opacity",
+      "min": 0,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.5
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "small_heading_size",
+      "label": "Small heading size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "main_heading_size",
+      "label": "Main heading size",
+      "min": 30,
+      "max": 120,
+      "step": 5,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "label": "Button font size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "small_heading_color",
+      "label": "Small heading color",
+      "default": "#E7C873"
+    },
+    {
+      "type": "color",
+      "id": "main_heading_color",
+      "label": "Main heading color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "brush_color",
+      "label": "Brush stroke color",
+      "default": "#E7C873"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Button background",
+      "default": "#E7C873"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg_color",
+      "label": "Button hover background",
+      "default": "#D4B565"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Food hero banner"
+    }
+  ]
+}
+{% endschema %}
